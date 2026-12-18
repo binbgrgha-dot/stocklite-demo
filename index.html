@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>Stock Lite - Manajemen Persediaan</title>
+  <link rel="stylesheet" href="./src/css/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">S</span><div><strong>STOCK</strong><span>LITE</span></div></div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="inventaris">▤ <span>Inventaris</span></button>
+      <button class="nav-item" data-page="transaksi">⇄ <span>Transaksi</span></button>
+      <button class="nav-item" data-page="riwayat">◷ <span>Riwayat</span></button>
+      <button class="nav-item" data-page="pengaturan">⚙ <span>Pengaturan</span></button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Menu">☰</button>
+      <div><p class="eyebrow">Aplikasi Inventaris</p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="status-chip"><span></span> Sistem Aktif</div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="summary-grid">
+        <article class="metric-card"><div class="metric-icon navy">▦</div><div><p>Total Produk</p><strong id="totalProduk">0</strong><span>Jenis barang</span></div></article>
+        <article class="metric-card"><div class="metric-icon emerald">▥</div><div><p>Total Unit</p><strong id="totalUnit">0</strong><span>Unit tersedia</span></div></article>
+        <article class="metric-card"><div class="metric-icon amber">!</div><div><p>Stok Menipis</p><strong id="stokMenipis">0</strong><span>Perlu dipantau</span></div></article>
+        <article class="metric-card"><div class="metric-icon red">×</div><div><p>Stok Habis</p><strong id="stokHabis">0</strong><span>Perlu restock</span></div></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><p>Monitoring</p><h2>Perlu Perhatian</h2></div><button class="text-button" data-go="inventaris">Lihat semua</button></div><div id="attentionList" class="attention-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><p>Aktivitas</p><h2>Transaksi Terbaru</h2></div><button class="text-button" data-go="riwayat">Lihat riwayat</button></div><div id="recentTransactions" class="activity-list"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="inventaris">
+      <div class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="inventorySearch" type="search" placeholder="Cari kode atau nama barang..."></div>
+        <select id="searchField" aria-label="Cari berdasarkan"><option value="name">Nama barang</option><option value="code">Kode barang</option></select>
+        <button class="secondary-button" id="sortButton">↓ Urutkan stok</button>
+        <button class="primary-button" id="addButton">＋ Tambah Barang</button>
+      </div>
+      <article class="panel table-panel">
+        <div class="table-wrap"><table><thead><tr><th>No.</th><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Stok</th><th>Minimum</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="inventoryBody"></tbody></table></div>
+        <div id="emptyInventory" class="empty-state"><div>▤</div><h3>Belum ada barang</h3><p>Tambahkan barang pertama untuk mulai mengelola inventaris.</p></div>
+      </article>
+    </section>
+
+    <section class="page" id="transaksi">
+      <div class="transaction-grid">
+        <article class="panel"><div class="panel-head"><div><p>Stok Masuk</p><h2>Tambah Persediaan</h2></div></div><form id="inForm" class="form-grid"><label>Kode Barang<select id="inCode" required></select></label><label>Jumlah<input id="inAmount" type="number" min="1" required></label><button class="primary-button" type="submit">Catat Barang Masuk</button></form></article>
+        <article class="panel"><div class="panel-head"><div><p>Stok Keluar</p><h2>Kurangi Persediaan</h2></div></div><form id="outForm" class="form-grid"><label>Kode Barang<select id="outCode" required></select></label><label>Jumlah<input id="outAmount" type="number" min="1" required></label><button class="danger-button" type="submit">Catat Barang Keluar</button></form></article>
+      </div>
+    </section>
+
+    <section class="page" id="riwayat">
+      <article class="panel table-panel"><div class="panel-head"><div><p>Log Aktivitas</p><h2>Riwayat Transaksi</h2></div></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Kode</th><th>Nama Barang</th><th>Jenis</th><th>Jumlah</th><th>Tanggal</th></tr></thead><tbody id="historyBody"></tbody></table></div><div id="emptyHistory" class="empty-state"><div>◷</div><h3>Belum ada transaksi</h3><p>Aktivitas masuk dan keluar akan tampil di sini.</p></div></article>
+    </section>
+
+    <section class="page" id="pengaturan">
+      <article class="panel settings-panel"><div><p>Data Lokal</p><h2>Pengaturan Penyimpanan</h2><p class="muted">Data tersimpan pada browser melalui LocalStorage. Tidak ada sinkronisasi cloud.</p></div><button class="danger-button" id="resetButton">Hapus Semua Data</button></article>
+    </section>
+  </main>
+
+  <div class="modal" id="itemModal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><div><p id="itemModalLabel">Inventaris</p><h2 id="itemModalTitle">Tambah Barang</h2></div><button class="icon-button" id="closeModal" aria-label="Tutup">×</button></div><form id="itemForm" class="form-grid"><input type="hidden" id="itemIndex"><label>Kode Barang<input id="itemCode" maxlength="19" required></label><label>Nama Barang<input id="itemName" maxlength="99" required></label><label>Kategori<input id="itemCategory" maxlength="49" value="Umum" required></label><div class="form-row"><label>Stok Awal<input id="itemStock" type="number" min="0" value="0" required></label><label>Stok Minimum<input id="itemMinimum" type="number" min="0" value="0" required></label></div><label>Harga Satuan<input id="itemPrice" type="number" min="0" step="0.01" value="0" required></label><button class="primary-button" type="submit">Simpan Barang</button></form></div></div>
+  <div class="toast-region" id="toastRegion"></div>
+
+  <script src="./src/js/storage.js"></script>
+  <script src="./src/js/bridge.js"></script>
+  <script src="./stock-lite.js"></script>
+  <script src="./src/js/app.js"></script>
+</body>
+</html>
